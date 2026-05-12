@@ -1,32 +1,29 @@
 package mth.models;
 
+import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
 @Table
 public class Rolesmapping {
 
-	@Id
-	Long role;
-	
-	@Id
-	Long mid;
+    @EmbeddedId
+    private RolesmappingId id;
 
-	public Long getRole() {
-		return role;
-	}
+    public RolesmappingId getId() {
+        return id;
+    }
 
-	public void setRole(Long role) {
-		this.role = role;
-	}
+    public void setId(RolesmappingId id) {
+        this.id = id;
+    }
 
-	public Long getMid() {
-		return mid;
-	}
+    public Long getRole() {
+        return id != null ? id.getRole() : null;
+    }
 
-	public void setMid(Long mid) {
-		this.mid = mid;
-	}
+    public Long getMid() {
+        return id != null ? id.getMid() : null;
+    }
 }

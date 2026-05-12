@@ -1,0 +1,135 @@
+/* ── Page ─────────────────────────────────────────── */
+.um-page {
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #f4f6fb;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ── Toolbar ──────────────────────────────────────── */
+.um-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.um-title {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #1a1a2e;
+    flex: 1;
+}
+.um-search {
+    width: 260px;
+    height: 34px;
+    border: 1px solid #d0d5e8;
+    border-radius: 20px;
+    padding: 0 14px;
+    font-size: 10pt;
+    outline: none;
+    background: #fff;
+    color: #333;
+}
+.um-search:focus { border-color: #3498db; }
+.um-count {
+    font-size: 9pt;
+    color: #888;
+    white-space: nowrap;
+}
+
+/* ── Table wrapper ────────────────────────────────── */
+.um-table-wrap {
+    flex: 1;
+    overflow-y: auto;
+    border-radius: 8px;
+    border: 1px solid #e2e6f0;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+/* ── Table ────────────────────────────────────────── */
+.um-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+}
+.um-table thead tr {
+    background: #f0f2f8;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+.um-table th {
+    padding: 11px 16px;
+    text-align: left;
+    font-weight: 700;
+    color: #444;
+    border-bottom: 2px solid #e2e6f0;
+    white-space: nowrap;
+}
+.um-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid #f0f2f8;
+    color: #333;
+    vertical-align: middle;
+}
+.um-table tbody tr:hover { background: #f8f9ff; }
+.um-table tbody tr:last-child td { border-bottom: none; }
+
+.um-num { color: #aaa; font-size: 9pt; width: 36px; }
+
+/* ── Name cell with avatar ────────────────────────── */
+.um-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+.um-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3498db, #2ecc71);
+    color: #fff;
+    font-weight: 700;
+    font-size: 11pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.um-email { color: #555; font-size: 9.5pt; }
+
+/* ── Role pill ────────────────────────────────────── */
+.um-role {
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 9pt;
+    font-weight: 600;
+    background: #eaf4ff;
+    color: #1a6fa8;
+    border: 1px solid #b8d9f5;
+}
+
+/* ── Status badge ─────────────────────────────────── */
+.um-badge {
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 9pt;
+    font-weight: 600;
+}
+.um-badge.active   { background: #eafaf1; color: #1e8449; border: 1px solid #a9dfbf; }
+.um-badge.inactive { background: #fdf2f2; color: #a93226; border: 1px solid #f5b7b1; }
+
+/* ── Empty state ──────────────────────────────────── */
+.um-empty {
+    text-align: center;
+    padding: 40px;
+    color: #aaa;
+    font-size: 10pt;
+}

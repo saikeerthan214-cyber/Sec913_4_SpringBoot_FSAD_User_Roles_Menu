@@ -40,7 +40,18 @@ public class UsersController {
 	{
 		return US.uinfo(token);
 	}
-	
+
+	@GetMapping("/users")
+	public Object getAllUsers(@RequestHeader("Token") String token)
+	{
+		return US.getAllUsers(token);
+	}
+
+	@GetMapping("/listusers")
+	public Object listUsers(@RequestHeader("Token") String token)
+	{
+		return US.getAllUsers(token);
+	}
 	
 	@GetMapping("/test")
 	public String testMethod()

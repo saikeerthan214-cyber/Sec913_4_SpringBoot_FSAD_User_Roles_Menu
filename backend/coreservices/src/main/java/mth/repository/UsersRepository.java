@@ -21,6 +21,9 @@ public interface UsersRepository extends JpaRepository<Users, Long> {
 	@Query("select U from Users U where U.email=:email")
 	public Object findByEmail(@Param("email") String email);
 	
-	@Query("select M from Menus M join Rolesmapping R on M.mid=R.mid where R.role=:role")
+	@Query("select M from Menus M join Rolesmapping R on M.mid=R.id.mid where R.id.role=:role")
 	public List<Object> getMenus(@Param("role") Long role);
+
+	@Query("select U from Users U order by U.id")
+	public List<Users> getAllUsers();
 }

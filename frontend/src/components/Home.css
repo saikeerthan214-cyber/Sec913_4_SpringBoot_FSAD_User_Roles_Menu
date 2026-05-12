@@ -1,73 +1,142 @@
-.home{
+/* ── Layout ─────────────────────────────────────────── */
+.home {
     margin: 0;
     width: 100%;
     height: 100%;
-
     display: grid;
-    grid-template-rows: 50px calc(100% - 72px) 20px;
+    grid-template-rows: 52px calc(100% - 74px) 22px;
 }
-.home .home-header{
+
+/* ── Header ─────────────────────────────────────────── */
+.home .home-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 0 12px;
     border-bottom: 1px solid var(--border-color);
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
-.home .home-header img{
+.home .home-header > img {
     width: 120px;
-    height: 45px;
-    margin-left: 5px;
+    height: 44px;
+    object-fit: contain;
 }
-.home .home-header .info{
-    margin-right: 5px;
+.home .home-header .info {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 10px;
 }
-.home .home-header .info img{
-    width: 28px;
-    height: 28px;
+.home .home-header .info .info-name {
+    font-size: 10pt;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+.home .home-header .info .logout-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e74c3c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
+    transition: opacity 0.2s;
 }
-.home .home-header .info img:hover{
-    opacity: 0.8;
+.home .home-header .info .logout-btn:hover { opacity: 0.85; }
+.home .home-header .info .logout-btn img {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0) invert(1);
 }
-.home .home-footer{
+
+/* ── Workspace ───────────────────────────────────────── */
+.home .home-workspace {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    overflow: hidden;
+}
+
+/* ── Sidebar ─────────────────────────────────────────── */
+.home .home-workspace .home-menus {
+    background: var(--primary-blue);
+    color: #fff;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.home .home-workspace .home-menus ul {
+    list-style: none;
+    margin: 0;
+    padding: 4px 0;
+}
+.home .home-workspace .home-menus ul li {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    border-left: 4px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    font-size: 9.5pt;
+    white-space: nowrap;
+}
+.home .home-workspace .home-menus ul li:hover {
+    background: rgba(255,255,255,0.15);
+    border-left-color: #fff;
+}
+.home .home-workspace .home-menus ul li.active {
+    background: var(--primary-color);
+    border-left-color: #fff;
+    font-weight: 600;
+}
+.home .home-workspace .home-menus ul li img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.home .home-workspace .home-menus ul li .menu-icon-placeholder {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+.home .home-workspace .home-menus ul li .menu-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ── Content area ────────────────────────────────────── */
+.home .home-workspace .home-content {
+    background: var(--background-secondary);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.home .home-workspace .home-content .content-header {
+    padding: 6px 14px;
+    font-size: 9pt;
+    color: var(--text-gray);
+    border-bottom: 1px solid var(--border-color);
+    background: #fff;
+}
+.home .home-workspace .home-content .content-body {
+    flex: 1;
+    overflow: auto;
+}
+.home .home-workspace .home-content .page-placeholder {
+    padding: 20px;
+    color: var(--text-gray);
+    font-size: 10pt;
+}
+
+/* ── Footer ──────────────────────────────────────────── */
+.home .home-footer {
     font-size: 8pt;
     display: flex;
     align-items: center;
     justify-content: center;
     border-top: 1px solid var(--border-color);
-}
-.home .home-workspace{
-    display: grid;
-    grid-template-columns: 200px calc(100% - 200px);
-}
-.home .home-workspace .home-menus{
-    background: var(--primary-blue);
-    color: white;
-    overflow: auto;
-}
-.home .home-workspace .home-menus ul{
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-.home .home-workspace .home-menus ul li{
-    height: 40px;
-    margin-top: 2px;
-    display: flex;
-    align-items: center;
-    border-left: 5px solid transparent;
-}
-.home .home-workspace .home-menus ul li:hover{
-    border-left: 5px solid var(--background);
-    cursor: pointer;
-    background: var(--primary-color);
-}
-.home .home-workspace .home-menus ul li img{
-    height: 20px;
-    margin: 0 5px;
-}
-.home .home-workspace .home-content{
-    background: var(--background-secondary);
+    background: #fff;
+    color: var(--text-gray);
 }

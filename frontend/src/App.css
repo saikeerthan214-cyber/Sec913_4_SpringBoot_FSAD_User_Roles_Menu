@@ -104,3 +104,11 @@
     font-size: 8pt;
     text-align: center;
 }
+.input-group select {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+    padding: 10px;
+}

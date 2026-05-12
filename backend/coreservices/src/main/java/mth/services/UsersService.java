@@ -93,4 +93,21 @@ public class UsersService {
 		}
 		return response;
 	}
+
+	public Object getAllUsers(String token)
+	{
+		Map<String, Object> response = new HashMap<>();
+		try
+		{
+			JWT.validateJWT(token); // validate token
+			List<Users> users = UR.getAllUsers();
+			response.put("code", 200);
+			response.put("data", users);
+		}catch(Exception e)
+		{
+			response.put("code", 500);
+			response.put("message", e.getMessage());
+		}
+		return response;
+	}
 }
